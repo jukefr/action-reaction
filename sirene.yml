@@ -1,0 +1,44 @@
+fr_sirene:
+  queries:
+    - csv_url: http://localhost:1337/sirene.csv
+      filters_not:
+        categorieJuridiqueUniteLegale: "1000" # this gives us not people
+      entities:
+        member:
+          schema: Company
+          keys:
+            - siren
+          properties:
+            name:
+              column: denominationUniteLegale
+            registrationNumber:
+              column: siren
+            incorporationDate:
+              column: dateCreationUniteLegale
+    - csv_url: http://localhost:1337/sirene.csv
+      filters:
+        categorieJuridiqueUniteLegale: "1000" # this gives us only people
+      entities:
+        member:
+          schema: Person
+          keys:
+            - siren
+          properties:
+            name:
+              columns:
+                - prenomUsuelUniteLegale
+                - nomUniteLegale
+            firstName:
+              columns:
+                - prenom1UniteLegale
+                - prenom2UniteLegale
+                - prenom3UniteLegale
+                - prenom4UniteLegale
+            lastName:
+              column: nomUniteLegale
+            registrationNumber:
+              column: siren
+            incorporationDate:
+              column: dateCreationUniteLegale
+            gender:
+              column: sexeUniteLegale
