@@ -4,8 +4,8 @@ open french data processing scripts to make it ingestible by Aleph
 /!\ WIP /!\
 
 ## sirene
+we need to setup a virtual environment for the dependencies
 ```bash
-# DO PYTHON VIRTUAL ENV SHENANIGANS
 mkdir venvs
 python -m venv venvs/sirene
 source ./venvs/sirene/activate
