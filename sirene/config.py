@@ -13,6 +13,52 @@ CATEGORIES_JURIDIQUES_URL = (
 CATEGORIES_JURIDIQUES_DTYPES = {"Code": "string", "Libellé": "string"}
 
 # ==============================================================================
+# NOMENCLATURES D'ACTIVITES
+# ==============================================================================
+# 1973-1993
+NOMENCLATURE_ACTIVITES_NAP_FILE_NAME = "nomenclature_activites_nap.xls"
+NOMENCLATURE_ACTIVITES_NAP_URL = (
+    "https://www.insee.fr/fr/statistiques/fichier/3582824/NAP%201973_1993.xls"
+)
+NOMENCLATURE_ACTIVITES_NAP_DTYPES = {
+    "NAP15": "string",
+    "NAP40": "string",
+    "NAP100": "string",
+    "NAP600": "string",
+    "LIB_NAP600": "string",
+    "LIB_NAP100": "string",
+    "LIB_NAP40": "string",
+    "LIB_NAP15": "string",
+}
+
+# 1993 - 2003
+NOMENCLATURE_ACTIVITES_NAF1993_FILE_NAME = "nomenclature_activites_naf1993.xls"
+NOMENCLATURE_ACTIVITES_NAF1993_URL = (
+    "https://www.insee.fr/fr/statistiques/fichier/2408178/naf1993_liste_n5.xls"
+)
+NOMENCLATURE_ACTIVITES_NAF1993_DTYPES = {"Code": "string", "Libellé": "string"}
+
+# 2003 - 2008
+NOMENCLATURE_ACTIVITES_NAF1_FILE_NAME = "nomenclature_activites_naf1.xls"
+NOMENCLATURE_ACTIVITES_NAF1_URL = (
+    "https://www.insee.fr/fr/statistiques/fichier/2408180/naf2003_liste_n5.xls"
+)
+NOMENCLATURE_ACTIVITES_NAF1_DTYPES = {"Code": "string", "Libellé": "string"}
+
+# 2008 -
+NOMENCLATURE_ACTIVITES_NAF2_FILE_NAME = "nomenclature_activites_naf2.xls"
+NOMENCLATURE_ACTIVITES_NAF2_URL = (
+    "https://www.insee.fr/fr/statistiques/fichier/2120875/int_courts_naf_rev_2.xls"
+)
+NOMENCLATURE_ACTIVITES_NAF2_DTYPES = {
+    "ligne": "string",
+    "Code": "string",
+    " Intitulés de la  NAF rév. 2, version finale ": "string",
+    "Intitulés NAF rév. 2, \nen 65 caractères": "string",
+    "Intitulés NAF rév. 2, \nen 40 caractères": "string",
+}
+
+# ==============================================================================
 # SIRENE UNITE LEGALE DOWNLOAD
 # ==============================================================================
 SIRENE_UNITE_LEGALE_ZIP_FILE_NAME = "sirene_unite_legale.zip"
@@ -146,7 +192,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#2
     # Historisé. Liste de codes, de longueur 6.
-    "activitePrincipaleUniteLegale": "category",
+    "activitePrincipaleUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#18
     # Historisé. Liste de codes, longueur 8, ou null.
@@ -179,3 +225,5 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # null : donnée manquante ou "sans objet"
     "caractereEmployeurUniteLegale": "category",
 }
+
+SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME = "sirene_unite_legale_processed.csv"

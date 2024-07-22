@@ -59,6 +59,33 @@ download_file(
 )
 
 # ==============================================================================
+# NOMENCLATURES D'ACTIVITES
+# ==============================================================================
+download_file(
+    config.NOMENCLATURE_ACTIVITES_NAP_URL,
+    config.DATASETS_DIRECTORY,
+    config.NOMENCLATURE_ACTIVITES_NAP_FILE_NAME,
+)
+
+download_file(
+    config.NOMENCLATURE_ACTIVITES_NAF1993_URL,
+    config.DATASETS_DIRECTORY,
+    config.NOMENCLATURE_ACTIVITES_NAF1993_FILE_NAME,
+)
+
+download_file(
+    config.NOMENCLATURE_ACTIVITES_NAF1_URL,
+    config.DATASETS_DIRECTORY,
+    config.NOMENCLATURE_ACTIVITES_NAF1_FILE_NAME,
+)
+
+download_file(
+    config.NOMENCLATURE_ACTIVITES_NAF2_URL,
+    config.DATASETS_DIRECTORY,
+    config.NOMENCLATURE_ACTIVITES_NAF2_FILE_NAME,
+)
+
+# ==============================================================================
 # SIRENE UNITE LEGALE DOWNLOAD
 # ==============================================================================
 download_file_and_extract(
