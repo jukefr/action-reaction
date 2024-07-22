@@ -1,16 +1,8 @@
 import json
 import os
+import pandas as pd
 from followthemoney import model
 from common import config
-from common import util
-
-sirene_unite_legale_processed_data_frame = util.parse_csv(
-    os.path.join(
-        config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME
-    ),
-    dtype=config.SIRENE_UNITE_LEGALE_DTYPES,
-)
-
 
 def create_ftm_entities(data_frame):
     schema = model.get("Company")
@@ -21,23 +13,24 @@ def create_ftm_entities(data_frame):
             entity = model.make_entity(schema)
 
             entity.id = f"entity-company-{index}"
-            # Entrepeneur Individuel (maybe more idk ?)
             name = ""
+
+            # Combine first names and last name
             if row.get("prenom1UniteLegale", "") != "":
-                # First Names
                 first_names = [
                     row.get("prenom1UniteLegale", ""),
                     row.get("prenom2UniteLegale", ""),
                     row.get("prenom3UniteLegale", ""),
                     row.get("prenom4UniteLegale", ""),
                 ]
-                name = name + " ".join([name for name in first_names if name.strip()])
+                name = " ".join([fname for fname in first_names if fname.strip()])
                 if row.get("prenomUsuelUniteLegale", "") != "":
-                    name = name + " (" + row.get("prenomUsuelUniteLegale", "") + ") "
-                name = name + row.get("nomUniteLegale", "")
+                    name += f" ({row.get('prenomUsuelUniteLegale', '')}) "
+                name += row.get("nomUniteLegale", "")
                 if row.get("nomUsageUniteLegale", "") != "":
-                    name = name + " (" + row.get("nomUsageUniteLegale", "") + ")"
-            # Company
+                    name += f" ({row.get('nomUsageUniteLegale', '')})"
+            
+            # Combine company names
             if row.get("denominationUniteLegale", "") != "":
                 company_names = [
                     row.get("denominationUniteLegale", ""),
@@ -45,7 +38,8 @@ def create_ftm_entities(data_frame):
                     row.get("denominationUsuelle2UniteLegale", ""),
                     row.get("denominationUsuelle3UniteLegale", ""),
                 ]
-                name = name + " ".join([name for name in company_names if name.strip()])
+                name += " ".join([cname for cname in company_names if cname.strip()])
+
             entity.add("name", name)
             entity.add("country", "France")
             entity.add("jurisdiction", "France")
@@ -57,29 +51,31 @@ def create_ftm_entities(data_frame):
             entities.append(entity)
         return entities
 
+# File paths
+input_file_path = os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME)
+output_file_path = os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FTM_FILE_NAME)
 
-if sirene_unite_legale_processed_data_frame is not None:
-    print("Removing not broadcasted companies...")
-    sirene_unite_legale_processed_data_frame = sirene_unite_legale_processed_data_frame[
-        sirene_unite_legale_processed_data_frame["statutDiffusionUniteLegale"] == "O"
-    ]
-    print("Filling NA with empty strings...")
-    sirene_unite_legale_processed_data_frame = (
-        sirene_unite_legale_processed_data_frame.fillna("")
-    )
-    print("Creating ftm entities...")
-    ftm_entities = create_ftm_entities(sirene_unite_legale_processed_data_frame)
-    if ftm_entities is not None:
-        print("Converting entities to dictionary...")
-        ftom_entities_dict = [entity.to_dict() for entity in ftm_entities]
-        file_path = os.path.join(
-            config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FTM_FILE_NAME
-        )
-        print(f"Creating {file_path}...")
-        with open(
-            file_path,
-            "w",
-        ) as f:
-            # json.dump(ftom_entities_dict, f, indent=4)
-            json.dump(ftom_entities_dict, f)
-        print(f"Done creating {file_path}.")
+# Process the CSV file in chunks
+chunk_size = 10000  # Adjust chunk size based on available memory
+
+with open(output_file_path, "w") as f:
+    f.write("[")  # Start the JSON array
+
+    for chunk in pd.read_csv(input_file_path, chunksize=chunk_size, dtype=config.SIRENE_UNITE_LEGALE_DTYPES):
+        # Filter and fill NA values in the chunk
+        chunk = chunk[chunk["statutDiffusionUniteLegale"] == "O"]
+        chunk = chunk.fillna("")
+
+        # Create FTM entities
+        ftm_entities = create_ftm_entities(chunk)
+
+        # Convert entities to dictionaries and write to file
+        if ftm_entities:
+            ftm_entities_dict = [entity.to_dict() for entity in ftm_entities]
+            json.dump(ftm_entities_dict, f, indent=4)
+            f.write(",")  # Add a comma to separate JSON objects
+
+    f.write("]")  # End the JSON array
+
+print(f"Done creating {output_file_path}.")
+
