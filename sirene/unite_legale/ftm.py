@@ -80,7 +80,7 @@ with open(output_file_path, "w") as f:
         # Convert entities to dictionaries and write to file
         if ftm_entities:
             ftm_entities_dict = [entity.to_dict() for entity in ftm_entities]
-            json.dump(ftm_entities_dict, f, indent=4)
+            json.dump(ftm_entities_dict, f)
             f.write(",")  # Add a comma to separate JSON objects
 
     f.write("]")  # End the JSON array
