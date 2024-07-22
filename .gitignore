@@ -1,3 +1,5 @@
 venvs/
 sirene/datasets
+sirene/common/__pycache__
+sirene/unite_legale/__pycache__
 sirene/__pycache__

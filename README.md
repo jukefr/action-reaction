@@ -12,10 +12,21 @@ source ./venvs/sirene/activate
 
 cd sirene
 pip install -r requirements.txt
-
-# DOWNLOAD RESSOURCES
-python downloader.py
-
-# PROCESS INTO FINAL FILE
-python process.py
 ```
+
+### unite_legale
+first we need to download the datasets
+```bash
+python -m unite_legale.download
+```
+
+then we preprocess the data
+```bash
+python -m unite_legale.process
+```
+
+finally we generate aleph followthemoney data
+```bash
+python -m unite_legale.ftm
+```
+

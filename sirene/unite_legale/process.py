@@ -1,57 +1,26 @@
-import pandas
 import os
-import config
-
-
-# ==============================================================================
-# HELPERS
-# ==============================================================================
-def parse_xls(file_path, sheet_name=0, skip_rows=0, dtype=None):
-    try:
-        print(f"Parsing {file_path}...")
-        data_frame = pandas.read_excel(
-            file_path,
-            sheet_name=sheet_name,
-            skiprows=skip_rows,
-            dtype=dtype,
-            engine="xlrd",
-        )
-        print(f"Parsed {file_path}.")
-        return data_frame
-    except Exception as _:
-        print(f"Error parsing {file_path}")
-        return None
-
-
-def parse_csv(file_path, dtype=None):
-    try:
-        print(f"Parsing {file_path}...")
-        data_frame = pandas.read_csv(file_path, dtype=dtype)
-        print(f"Parsed {file_path}.")
-        return data_frame
-    except Exception as _:
-        print(f"Error parsing {file_path}")
-        return None
+from common import config
+from common import util
 
 
 # ==============================================================================
 # PARSING
 # ==============================================================================
-categories_juridiques_data_frame = parse_xls(
+categories_juridiques_data_frame = util.parse_xls(
     os.path.join(config.DATASETS_DIRECTORY, config.CATEGORIES_JURIDIQUES_FILE_NAME),
     sheet_name=2,  # LEVEL 3 SHEET
     skip_rows=3,  # THE FIRST 3 ROWS ARE GARBAGE
     dtype=config.CATEGORIES_JURIDIQUES_DTYPES,
 )
 
-nomenclature_activites_nap_data_frame = parse_xls(
+nomenclature_activites_nap_data_frame = util.parse_xls(
     os.path.join(
         config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAP_FILE_NAME
     ),
     dtype=config.NOMENCLATURE_ACTIVITES_NAP_DTYPES,
 )
 
-nomenclature_activites_naf1993_data_frame = parse_xls(
+nomenclature_activites_naf1993_data_frame = util.parse_xls(
     os.path.join(
         config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF1993_FILE_NAME
     ),
@@ -59,7 +28,7 @@ nomenclature_activites_naf1993_data_frame = parse_xls(
     dtype=config.NOMENCLATURE_ACTIVITES_NAF1993_DTYPES,
 )
 
-nomenclature_activites_naf1_data_frame = parse_xls(
+nomenclature_activites_naf1_data_frame = util.parse_xls(
     os.path.join(
         config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF1_FILE_NAME
     ),
@@ -67,14 +36,14 @@ nomenclature_activites_naf1_data_frame = parse_xls(
     dtype=config.NOMENCLATURE_ACTIVITES_NAF1_DTYPES,
 )
 
-nomenclature_activites_naf2_data_frame = parse_xls(
+nomenclature_activites_naf2_data_frame = util.parse_xls(
     os.path.join(
         config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF2_FILE_NAME
     ),
     dtype=config.NOMENCLATURE_ACTIVITES_NAF2_DTYPES,
 )
 
-sirene_unite_legale_data_frame = parse_csv(
+sirene_unite_legale_data_frame = util.parse_csv(
     os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FILE_NAME),
     dtype=config.SIRENE_UNITE_LEGALE_DTYPES,
 )
