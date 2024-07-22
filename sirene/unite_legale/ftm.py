@@ -4,6 +4,7 @@ import pandas as pd
 from followthemoney import model
 from common import config
 
+
 def create_ftm_entities(data_frame):
     schema = model.get("Company")
     entities = []
@@ -29,7 +30,7 @@ def create_ftm_entities(data_frame):
                 name += row.get("nomUniteLegale", "")
                 if row.get("nomUsageUniteLegale", "") != "":
                     name += f" ({row.get('nomUsageUniteLegale', '')})"
-            
+
             # Combine company names
             if row.get("denominationUniteLegale", "") != "":
                 company_names = [
@@ -51,9 +52,14 @@ def create_ftm_entities(data_frame):
             entities.append(entity)
         return entities
 
+
 # File paths
-input_file_path = os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME)
-output_file_path = os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FTM_FILE_NAME)
+input_file_path = os.path.join(
+    config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME
+)
+output_file_path = os.path.join(
+    config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FTM_FILE_NAME
+)
 
 # Process the CSV file in chunks
 chunk_size = 10000  # Adjust chunk size based on available memory
@@ -61,7 +67,9 @@ chunk_size = 10000  # Adjust chunk size based on available memory
 with open(output_file_path, "w") as f:
     f.write("[")  # Start the JSON array
 
-    for chunk in pd.read_csv(input_file_path, chunksize=chunk_size, dtype=config.SIRENE_UNITE_LEGALE_DTYPES):
+    for chunk in pd.read_csv(
+        input_file_path, chunksize=chunk_size, dtype=config.SIRENE_UNITE_LEGALE_DTYPES
+    ):
         # Filter and fill NA values in the chunk
         chunk = chunk[chunk["statutDiffusionUniteLegale"] == "O"]
         chunk = chunk.fillna("")
@@ -78,4 +86,3 @@ with open(output_file_path, "w") as f:
     f.write("]")  # End the JSON array
 
 print(f"Done creating {output_file_path}.")
-

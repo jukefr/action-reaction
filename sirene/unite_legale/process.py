@@ -1,238 +1,102 @@
 import os
+import pandas as pd
 from common import config
 from common import util
 
+# Helper function to merge data frames
+def merge_data_frames(sirene_chunk, categories_df, nap_df, naf1993_df, naf1_df, naf2_df):
+    # Merging CATEGORIES JURIDIQUES
+    sirene_chunk = sirene_chunk.merge(
+        categories_df,
+        how="left",
+        left_on="categorieJuridiqueUniteLegale",
+        right_on="Code"
+    )
+    sirene_chunk["categorieJuridiqueUniteLegale"] = sirene_chunk["Libellé"]
+    sirene_chunk.drop(columns=["Code", "Libellé"], inplace=True)
 
-# ==============================================================================
-# PARSING
-# ==============================================================================
+    # Merging ACTIVITES NOMENCLATURES NAP
+    nap_mapping = dict(zip(nap_df["NAP600"], nap_df["LIB_NAP600"]))
+    nap_filter = sirene_chunk["nomenclatureActivitePrincipaleUniteLegale"] == "NAP"
+    sirene_chunk.loc[nap_filter, "activitePrincipaleUniteLegale"] = (
+        sirene_chunk.loc[nap_filter, "activitePrincipaleUniteLegale"].map(nap_mapping)
+    )
+
+    # Merging ACTIVITES NOMENCLATURES NAF1993
+    naf1993_mapping = dict(zip(naf1993_df["Code"], naf1993_df["Libellé"]))
+    naf1993_filter = sirene_chunk["nomenclatureActivitePrincipaleUniteLegale"] == "NAF1993"
+    sirene_chunk.loc[naf1993_filter, "activitePrincipaleUniteLegale"] = (
+        sirene_chunk.loc[naf1993_filter, "activitePrincipaleUniteLegale"].map(naf1993_mapping)
+    )
+
+    # Merging ACTIVITES NOMENCLATURES NAF1
+    naf1_mapping = dict(zip(naf1_df["Code"], naf1_df["Libellé"]))
+    naf1_filter = sirene_chunk["nomenclatureActivitePrincipaleUniteLegale"] == "NAFRev1"
+    sirene_chunk.loc[naf1_filter, "activitePrincipaleUniteLegale"] = (
+        sirene_chunk.loc[naf1_filter, "activitePrincipaleUniteLegale"].map(naf1_mapping)
+    )
+
+    # Merging ACTIVITES NOMENCLATURES NAF2
+    naf2_mapping = dict(zip(naf2_df["Code"], naf2_df[" Intitulés de la  NAF rév. 2, version finale "]))
+    naf2_filter = sirene_chunk["nomenclatureActivitePrincipaleUniteLegale"] == "NAFRev2"
+    sirene_chunk.loc[naf2_filter, "activitePrincipaleUniteLegale"] = (
+        sirene_chunk.loc[naf2_filter, "activitePrincipaleUniteLegale"].map(naf2_mapping)
+    )
+
+    return sirene_chunk
+
+# Load static data frames
 categories_juridiques_data_frame = util.parse_xls(
     os.path.join(config.DATASETS_DIRECTORY, config.CATEGORIES_JURIDIQUES_FILE_NAME),
-    sheet_name=2,  # LEVEL 3 SHEET
-    skip_rows=3,  # THE FIRST 3 ROWS ARE GARBAGE
+    sheet_name=2,
+    skip_rows=3,
     dtype=config.CATEGORIES_JURIDIQUES_DTYPES,
 )
 
 nomenclature_activites_nap_data_frame = util.parse_xls(
-    os.path.join(
-        config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAP_FILE_NAME
-    ),
+    os.path.join(config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAP_FILE_NAME),
     dtype=config.NOMENCLATURE_ACTIVITES_NAP_DTYPES,
 )
 
 nomenclature_activites_naf1993_data_frame = util.parse_xls(
-    os.path.join(
-        config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF1993_FILE_NAME
-    ),
-    skip_rows=1,  # FIRST ROW IS GARBAGE
+    os.path.join(config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF1993_FILE_NAME),
+    skip_rows=1,
     dtype=config.NOMENCLATURE_ACTIVITES_NAF1993_DTYPES,
 )
 
 nomenclature_activites_naf1_data_frame = util.parse_xls(
-    os.path.join(
-        config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF1_FILE_NAME
-    ),
-    skip_rows=1,  # FIRST ROW IS GARBAGE
+    os.path.join(config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF1_FILE_NAME),
+    skip_rows=1,
     dtype=config.NOMENCLATURE_ACTIVITES_NAF1_DTYPES,
 )
 
 nomenclature_activites_naf2_data_frame = util.parse_xls(
-    os.path.join(
-        config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF2_FILE_NAME
-    ),
+    os.path.join(config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAF2_FILE_NAME),
     dtype=config.NOMENCLATURE_ACTIVITES_NAF2_DTYPES,
 )
 
-sirene_unite_legale_data_frame = util.parse_csv(
-    os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FILE_NAME),
-    dtype=config.SIRENE_UNITE_LEGALE_DTYPES,
-)
-if (
-    sirene_unite_legale_data_frame is not None
-    and categories_juridiques_data_frame is not None
-    and nomenclature_activites_nap_data_frame is not None
-    and nomenclature_activites_naf1993_data_frame is not None
-    and nomenclature_activites_naf1_data_frame is not None
-    and nomenclature_activites_naf2_data_frame is not None
-):
-    # =========================================================================
-    # MERGING CATEGORIES JURIDIQUES
-    # =========================================================================
-    print("Merging CATEGORIES JURIDIQUES...")
-    sirene_columns_to_show = ["siren", "categorieJuridiqueUniteLegale"]
-    # print(categories_juridiques_data_frame.head(10))
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
-    # MERGE
-    sirene_unite_legale_data_frame = (
-        sirene_unite_legale_data_frame.merge(
+# Process SIRENE data in chunks
+chunk_size = 10000
+input_file_path = os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FILE_NAME)
+output_file_path = os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME)
+
+with pd.read_csv(input_file_path, chunksize=chunk_size, dtype=config.SIRENE_UNITE_LEGALE_DTYPES) as reader:
+    for i, sirene_chunk in enumerate(reader):
+        print(f"Processing chunk {i + 1}...")
+        sirene_chunk = merge_data_frames(
+            sirene_chunk,
             categories_juridiques_data_frame,
-            how="left",
-            left_on="categorieJuridiqueUniteLegale",
-            right_on="Code",
+            nomenclature_activites_nap_data_frame,
+            nomenclature_activites_naf1993_data_frame,
+            nomenclature_activites_naf1_data_frame,
+            nomenclature_activites_naf2_data_frame
         )
-    )
-    # REPLACE THE COLUMN
-    sirene_unite_legale_data_frame[
-        "categorieJuridiqueUniteLegale"
-    ] = sirene_unite_legale_data_frame["Libellé"]
-    # DROP REST
-    sirene_unite_legale_data_frame = (
-        sirene_unite_legale_data_frame.drop(
-            columns=["Code", "Libellé"]
-        )
-    )
-    # SHOW
-    # print(
-    #     sirene_unite_legale_data_frame_with_categories_juridiques[
-    #         sirene_columns_to_show
-    #     ].head(10)
-    # )
 
-    # =========================================================================
-    # MERGING ACTIVITES NOMENCLATURES NAP
-    # =========================================================================
-    print("Merging ACTIVITES NOMENCLATURES NAP...")
-    sirene_columns_to_show = [
-        "siren",
-        "activitePrincipaleUniteLegale",
-        "nomenclatureActivitePrincipaleUniteLegale",
-    ]
-    nomenclature_nap_columns_to_show = ["NAP600", "LIB_NAP600"]
-    # print(
-    #     nomenclature_activites_nap_data_frame[nomenclature_nap_columns_to_show].head(10)
-    # )
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
-    # CREATE DICT
-    mapping = dict(
-        zip(
-            nomenclature_activites_nap_data_frame["NAP600"],
-            nomenclature_activites_nap_data_frame["LIB_NAP600"],
-        )
-    )
-    # FILTER
-    filter = (
-        sirene_unite_legale_data_frame["nomenclatureActivitePrincipaleUniteLegale"]
-        == "NAP"
-    )
-    # MAP AND UPDATE
-    sirene_unite_legale_data_frame.loc[filter, "activitePrincipaleUniteLegale"] = (
-        sirene_unite_legale_data_frame.loc[
-            filter, "activitePrincipaleUniteLegale"
-        ].map(mapping)
-    )
-    # SHOW
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
+        # Write the processed chunk to a CSV file
+        if i == 0:
+            sirene_chunk.to_csv(output_file_path, index=False, mode='w')
+        else:
+            sirene_chunk.to_csv(output_file_path, index=False, mode='a', header=False)
 
-    # =========================================================================
-    # MERGING ACTIVITES NOMENCLATURES NAF1993
-    # =========================================================================
-    print("Merging ACTIVITES NOMENCLATURES NAF1993...")
-    nomenclature_naf1993_columns_to_show = ["Code", "Libellé"]
-    # print(
-    #     nomenclature_activites_naf1993_data_frame[
-    #         nomenclature_naf1993_columns_to_show
-    #     ].head(10)
-    # )
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
-    # CREATE DICT
-    mapping = dict(
-        zip(
-            nomenclature_activites_naf1993_data_frame["Code"],
-            nomenclature_activites_naf1993_data_frame["Libellé"],
-        )
-    )
-    # FILTER
-    filter = (
-        sirene_unite_legale_data_frame["nomenclatureActivitePrincipaleUniteLegale"]
-        == "NAF1993"
-    )
-    # MAP AND UPDATE
-    sirene_unite_legale_data_frame.loc[filter, "activitePrincipaleUniteLegale"] = (
-        sirene_unite_legale_data_frame.loc[
-            filter, "activitePrincipaleUniteLegale"
-        ].map(mapping)
-    )
-    # SHOW
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
+print(f"Wrote {output_file_path}.")
 
-    # =========================================================================
-    # MERGING ACTIVITES NOMENCLATURES NAF1
-    # =========================================================================
-    print("Merging ACTIVITES NOMENCLATURES NAF1...")
-    nomenclature_naf1_columns_to_show = ["Code", "Libellé"]
-    # print(
-    #     nomenclature_activites_naf1_data_frame[nomenclature_naf1_columns_to_show].head(
-    #         10
-    #     )
-    # )
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
-    # CREATE DICT
-    mapping = dict(
-        zip(
-            nomenclature_activites_naf1_data_frame["Code"],
-            nomenclature_activites_naf1_data_frame["Libellé"],
-        )
-    )
-    # FILTER
-    filter = (
-        sirene_unite_legale_data_frame["nomenclatureActivitePrincipaleUniteLegale"]
-        == "NAFRev1"
-    )
-    # MAP AND UPDATE
-    sirene_unite_legale_data_frame.loc[filter, "activitePrincipaleUniteLegale"] = (
-        sirene_unite_legale_data_frame.loc[
-            filter, "activitePrincipaleUniteLegale"
-        ].map(mapping)
-    )
-    # SHOW
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(50))
-
-    # =========================================================================
-    # MERGING ACTIVITES NOMENCLATURES NAF2
-    # =========================================================================
-    print("Merging ACTIVITES NOMENCLATURES NAF2...")
-    nomenclature_naf2_columns_to_show = [
-        "Code",
-        " Intitulés de la  NAF rév. 2, version finale ",
-    ]
-    # print(
-    #     nomenclature_activites_naf2_data_frame[nomenclature_naf2_columns_to_show].head(
-    #         10
-    #     )
-    # )
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
-    # CREATE DICT
-    mapping = dict(
-        zip(
-            nomenclature_activites_naf2_data_frame["Code"],
-            nomenclature_activites_naf2_data_frame[
-                " Intitulés de la  NAF rév. 2, version finale "
-            ],
-        )
-    )
-    # FILTER
-    filter = (
-        sirene_unite_legale_data_frame["nomenclatureActivitePrincipaleUniteLegale"]
-        == "NAFRev2"
-    )
-    # MAP AND UPDATE
-    sirene_unite_legale_data_frame.loc[filter, "activitePrincipaleUniteLegale"] = (
-        sirene_unite_legale_data_frame.loc[
-            filter, "activitePrincipaleUniteLegale"
-        ].map(mapping)
-    )
-    # SHOW
-    # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(50))
-
-    # =========================================================================
-    # EXPORT CSV
-    # =========================================================================
-    file_path = os.path.join(
-        config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME
-    )
-    print(f"Exporting to {file_path}...")
-    sirene_unite_legale_data_frame.to_csv(
-        file_path,
-        index=False,
-    )
-    print(f"Wrote {file_path}.")
