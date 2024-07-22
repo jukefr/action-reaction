@@ -93,9 +93,8 @@ if (
     sirene_columns_to_show = ["siren", "categorieJuridiqueUniteLegale"]
     # print(categories_juridiques_data_frame.head(10))
     # print(sirene_unite_legale_data_frame[sirene_columns_to_show].head(10))
-
     # MERGE
-    sirene_unite_legale_data_frame_with_categories_juridiques = (
+    sirene_unite_legale_data_frame = (
         sirene_unite_legale_data_frame.merge(
             categories_juridiques_data_frame,
             how="left",
@@ -104,12 +103,12 @@ if (
         )
     )
     # REPLACE THE COLUMN
-    sirene_unite_legale_data_frame_with_categories_juridiques[
+    sirene_unite_legale_data_frame[
         "categorieJuridiqueUniteLegale"
-    ] = sirene_unite_legale_data_frame_with_categories_juridiques["Libellé"]
+    ] = sirene_unite_legale_data_frame["Libellé"]
     # DROP REST
-    sirene_unite_legale_data_frame_with_categories_juridiques = (
-        sirene_unite_legale_data_frame_with_categories_juridiques.drop(
+    sirene_unite_legale_data_frame = (
+        sirene_unite_legale_data_frame.drop(
             columns=["Code", "Libellé"]
         )
     )
@@ -267,5 +266,4 @@ if (
         file_path,
         index=False,
     )
-    print(f'Wrote {file_path}.')
-
+    print(f"Wrote {file_path}.")
