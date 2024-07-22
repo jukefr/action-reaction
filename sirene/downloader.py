@@ -1,11 +1,11 @@
 import requests
 import zipfile
 import os
-
 import config
 
+
 # ==============================================================================
-# Helper Functions
+# HELPERS
 # ==============================================================================
 def download_file(url, output_folder, file_name):
     file_path = os.path.join(output_folder, file_name)
@@ -44,7 +44,7 @@ def rename_file(old_path, new_path):
 
 
 # ==============================================================================
-# Create dataset directory if it does not exist
+# CREATE DATASETS DIR
 # ==============================================================================
 print(f"Creating {config.DATASETS_DIRECTORY} if it does not exist...")
 os.makedirs(config.DATASETS_DIRECTORY, exist_ok=True)
@@ -53,17 +53,25 @@ os.makedirs(config.DATASETS_DIRECTORY, exist_ok=True)
 # CATEGORIES JURIDIQUES DOWNLOAD
 # ==============================================================================
 download_file(
-    config.CATEGORIES_JURIDIQUES_URL, config.DATASETS_DIRECTORY, config.CATEGORIES_JURIDIQUES_FILE_NAME
+    config.CATEGORIES_JURIDIQUES_URL,
+    config.DATASETS_DIRECTORY,
+    config.CATEGORIES_JURIDIQUES_FILE_NAME,
 )
 
 # ==============================================================================
 # SIRENE UNITE LEGALE DOWNLOAD
 # ==============================================================================
 download_file_and_extract(
-    config.SIRENE_UNITE_LEGALE_ZIP_URL, config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_FILE_NAME
+    config.SIRENE_UNITE_LEGALE_ZIP_URL,
+    config.DATASETS_DIRECTORY,
+    config.SIRENE_UNITE_LEGALE_ZIP_FILE_NAME,
 )
-delete_file(os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_FILE_NAME))
+delete_file(
+    os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_FILE_NAME)
+)
 rename_file(
-    os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_EXTRACT_FILE_NAME),
+    os.path.join(
+        config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_EXTRACT_FILE_NAME
+    ),
     os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FILE_NAME),
 )
