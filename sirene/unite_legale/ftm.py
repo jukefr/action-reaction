@@ -80,5 +80,6 @@ if sirene_unite_legale_processed_data_frame is not None:
             file_path,
             "w",
         ) as f:
-            json.dump(ftom_entities_dict, f, indent=4)
+            # json.dump(ftom_entities_dict, f, indent=4)
+            json.dump(ftom_entities_dict, f)
         print(f"Done creating {file_path}.")
