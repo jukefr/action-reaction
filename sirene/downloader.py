@@ -2,6 +2,8 @@ import requests
 import zipfile
 import os
 
+import config
+
 # ==============================================================================
 # Helper Functions
 # ==============================================================================
@@ -44,35 +46,24 @@ def rename_file(old_path, new_path):
 # ==============================================================================
 # Create dataset directory if it does not exist
 # ==============================================================================
-DATASETS_DIRECTORY = "./datasets"
-print(f"Creating {DATASETS_DIRECTORY} if it does not exist...")
-os.makedirs(DATASETS_DIRECTORY, exist_ok=True)
+print(f"Creating {config.DATASETS_DIRECTORY} if it does not exist...")
+os.makedirs(config.DATASETS_DIRECTORY, exist_ok=True)
 
 # ==============================================================================
 # CATEGORIES JURIDIQUES DOWNLOAD
 # ==============================================================================
-CATEGORIES_JURIDIQUES_FILE_NAME = "categories_juridiques.xls"
-CATEGORIES_JURIDIQUES_URL = (
-    "https://www.insee.fr/fr/statistiques/fichier/2028129/cj_septembre_2022.xls"
-)
 download_file(
-    CATEGORIES_JURIDIQUES_URL, DATASETS_DIRECTORY, CATEGORIES_JURIDIQUES_FILE_NAME
+    config.CATEGORIES_JURIDIQUES_URL, config.DATASETS_DIRECTORY, config.CATEGORIES_JURIDIQUES_FILE_NAME
 )
 
 # ==============================================================================
 # SIRENE UNITE LEGALE DOWNLOAD
 # ==============================================================================
-SIRENE_UNITE_LEGALE_ZIP_FILE_NAME = "sirene_unite_legale.zip"
-SIRENE_UNITE_LEGALE_ZIP_URL = (
-    "https://www.data.gouv.fr/fr/datasets/r/825f4199-cadd-486c-ac46-a65a8ea1a047"
-)
-SIRENE_UNITE_LEGALE_ZIP_EXTRACT_FILE_NAME = "StockUniteLegale_utf8.csv"
-SIRENE_UNITE_LEGALE_FILE_NAME = "sirene_unite_legale.csv"
 download_file_and_extract(
-    SIRENE_UNITE_LEGALE_ZIP_URL, DATASETS_DIRECTORY, SIRENE_UNITE_LEGALE_ZIP_FILE_NAME
+    config.SIRENE_UNITE_LEGALE_ZIP_URL, config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_FILE_NAME
 )
-delete_file(os.path.join(DATASETS_DIRECTORY, SIRENE_UNITE_LEGALE_ZIP_FILE_NAME))
+delete_file(os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_FILE_NAME))
 rename_file(
-    os.path.join(DATASETS_DIRECTORY, SIRENE_UNITE_LEGALE_ZIP_EXTRACT_FILE_NAME),
-    os.path.join(DATASETS_DIRECTORY, SIRENE_UNITE_LEGALE_FILE_NAME),
+    os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_ZIP_EXTRACT_FILE_NAME),
+    os.path.join(config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FILE_NAME),
 )
