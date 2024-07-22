@@ -30,3 +30,7 @@ finally we generate aleph followthemoney data
 python -m unite_legale.ftm
 ```
 
+lastly we import it into aleph
+```bash
+alephclient --host="xxx" --api-key="xxx" write-entities --infile datasets/sirene_unite_legale.ftm.json --foreign-id sirene_unite_legale
+```
