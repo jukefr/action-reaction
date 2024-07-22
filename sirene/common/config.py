@@ -75,11 +75,11 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#26
     # O : Unité diffusible
     # P : Unité en diffusion partielle
-    "statutDiffusionUniteLegale": "category",
+    "statutDiffusionUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#28
     # Non-historisé. Liste de codes : true ou null.
-    "unitePurgeeUniteLegale": "category",
+    "unitePurgeeUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#8
     # Non-historisé. Format date, de longueur 10 (AAAA-MM-JJ) ou null
@@ -92,7 +92,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#24
     # F : Féminin
     # M : Masculin
-    "sexeUniteLegale": "category",
+    "sexeUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#21
     # Non-historisé. Texte longueur 20, ou null, ou [ND] si l'unité est en diffusion partielle.
@@ -132,7 +132,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # 52 : 5 000 à 9 999 salariés
     # 53 : 10 000 salariés et plus
     # null : donnée manquante ou "sans objet"
-    "trancheEffectifsUniteLegale": "category",
+    "trancheEffectifsUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#4
     # Non-historisé. Date, de longueur 4, format AAAA, ou null.
@@ -152,7 +152,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # ETI : entreprise de taille intermédiaire
     # GE : grande entreprise
     # null : donnée manquante ou "sans objet"
-    "categorieEntreprise": "category",
+    "categorieEntreprise": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#3
     # Non-historisé. Date, de longueur 4, format AAAA.
@@ -166,7 +166,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # Historisé. Liste de codes, de longueur 1, ou null
     # A : l'entreprise est administrativement active (même mise en sommeil, c'est à dire avec tous ses établissements fermés) ;
     # C : l'entreprise est administrativement cessée.
-    "etatAdministratifUniteLegale": "category",
+    "etatAdministratifUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#16
     # Historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle.
@@ -188,7 +188,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#7
     # Historisé. Liste de codes, de longueur 4
-    "categorieJuridiqueUniteLegale": "category",
+    "categorieJuridiqueUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#2
     # Historisé. Liste de codes, de longueur 6.
@@ -200,7 +200,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # NAFRev1
     # NAF1993
     # NAP
-    "nomenclatureActivitePrincipaleUniteLegale": "category",
+    "nomenclatureActivitePrincipaleUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#15
     # Historisé. Texte de longueur 5 (numérique), ou null
@@ -210,20 +210,21 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # Historisé. Liste de codes, de longueur 1, ou null.
     # O : l'entreprise appartient au champ de l'économie sociale et solidaire ;
     # N : l'entreprise n'appartient pas au champ de l'économie sociale et solidaire.
-    "economieSocialeSolidaireUniteLegale": "category",
+    "economieSocialeSolidaireUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#131
     # Historisé. Liste de codes, de longueur 1, ou null.
     # O : l'entreprise appartient au champ des sociétés à mission ;
     # N : l'entreprise n'appartient pas au champ des sociétés à mission.
-    "societeMissionUniteLegale": "category",
+    "societeMissionUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#5
     # Historisé. Liste de codes, de longueur 1
     # O : unité légale employeuse
     # N : unité légale non employeuse
     # null : donnée manquante ou "sans objet"
-    "caractereEmployeurUniteLegale": "category",
+    "caractereEmployeurUniteLegale": "string",
 }
 
 SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME = "sirene_unite_legale_processed.csv"
+SIRENE_UNITE_LEGALE_FTM_FILE_NAME = "sirene_unite_legale_ftm.json"
