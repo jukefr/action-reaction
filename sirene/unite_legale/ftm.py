@@ -62,27 +62,36 @@ output_file_path = os.path.join(
 )
 
 # Process the CSV file in chunks
-chunk_size = 10000  # Adjust chunk size based on available memory
+chunk_size = 1000000  # 100k
 
 with open(output_file_path, "w") as f:
     f.write("[")  # Start the JSON array
+    first_entity = True  # Flag to indicate the first entity
 
+    chunk_index = 0  # Track the chunk index for logging
     for chunk in pd.read_csv(
         input_file_path, chunksize=chunk_size, dtype=config.SIRENE_UNITE_LEGALE_DTYPES
     ):
+        chunk_index += 1
+        print(f"Processing chunk {chunk_index}...")
+
         # Filter and fill NA values in the chunk
         chunk = chunk[chunk["statutDiffusionUniteLegale"] == "O"]
         chunk = chunk.fillna("")
 
         # Create FTM entities
+        print(f"Creating FTM entities for chunk {chunk_index}...")
         ftm_entities = create_ftm_entities(chunk)
+        print(f"Created {len(ftm_entities)} entities for chunk {chunk_index}.")
 
-        # Convert entities to dictionaries and write to file
-        if ftm_entities:
-            ftm_entities_dict = [entity.to_dict() for entity in ftm_entities]
-            json.dump(ftm_entities_dict, f)
-            f.write(",")  # Add a comma to separate JSON objects
+        # Write each entity dictionary directly to file
+        for entity in ftm_entities:
+            if not first_entity:
+                f.write(",")
+            json.dump(entity.to_dict(), f)
+            first_entity = False
 
     f.write("]")  # End the JSON array
 
 print(f"Done creating {output_file_path}.")
+
