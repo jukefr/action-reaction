@@ -238,7 +238,7 @@ SIRENE_ETABLISSEMENT_ZIP_FILE_NAME = "sirene_etablissement.zip"
 SIRENE_ETABLISSEMENT_ZIP_URL = (
     "https://www.data.gouv.fr/fr/datasets/r/0651fb76-bcf3-4f6a-a38d-bc04fa708576"
 )
-SIRENE_ETABLISSEMENT_ZIP_EXTRACT_FILE_NAME = "StockUniteLegale_utf8.csv"
+SIRENE_ETABLISSEMENT_ZIP_EXTRACT_FILE_NAME = "StockEtablissement_utf8.csv"
 SIRENE_ETABLISSEMENT_FILE_NAME = "sirene_etablissement.csv"
 SIRENE_ETABLISSEMENT_DTYPES = {
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#1
