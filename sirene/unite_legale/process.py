@@ -3,6 +3,30 @@ import pandas as pd
 from common import config
 from common import util
 
+employee_mapping = {
+    "NN": "Unité non-employeuse ou présumée non-employeuse (faute de déclaration reçue)",
+    "00": "0 salarié (n'ayant pas d'effectif au 31/12 mais ayant employé des salariés au cours de l'année de référence)",
+    "01": "1 ou 2 salariés",
+    "02": "3 à 5 salariés",
+    "03": "6 à 9 salariés",
+    "11": "10 à 19 salariés",
+    "12": "20 à 49 salariés",
+    "21": "50 à 99 salariés",
+    "22": "100 à 199 salariés",
+    "31": "200 à 249 salariés",
+    "32": "250 à 499 salariés",
+    "41": "500 à 999 salariés",
+    "42": "1 000 à 1 999 salariés",
+    "51": "2 000 à 4 999 salariés",
+    "52": "5 000 à 9 999 salariés",
+    "53": "10 000 salariés et plus",
+    "": 'donnée manquante ou "sans objet"',
+}
+
+
+def map_employee_code(value):
+    return employee_mapping.get(value, value)
+
 
 # Helper function to merge data frames
 def merge_data_frames(
@@ -51,6 +75,11 @@ def merge_data_frames(
     sirene_chunk.loc[naf2_filter, "activitePrincipaleUniteLegale"] = sirene_chunk.loc[
         naf2_filter, "activitePrincipaleUniteLegale"
     ].map(naf2_mapping)
+
+    # Process trancheEffectifsUniteLegale
+    sirene_chunk["trancheEffectifsUniteLegale"] = sirene_chunk[
+        "trancheEffectifsUniteLegale"
+    ].map(map_employee_code)
 
     return sirene_chunk
 

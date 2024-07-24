@@ -228,3 +228,4 @@ SIRENE_UNITE_LEGALE_DTYPES = {
 
 SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME = "sirene_unite_legale_processed.csv"
 SIRENE_UNITE_LEGALE_FTM_FILE_NAME = "sirene_unite_legale.ftm.json"
+SIRENE_UNITE_LEGALE_FTM_NO_DIFFUSE_FILE_NAME = "sirene_unite_legale_no_diffuse.ftm.json"
