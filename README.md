@@ -51,3 +51,8 @@ first we need to download the datasets
 ```bash
 python -m etablissement.download
 ```
+
+then we preprocess the data
+```bash
+python -m etablissement.process
+```
