@@ -11,7 +11,7 @@ def replace_nd(value):
     return value
 
 
-def create_ftm_entities(data_frame, id_prefix="", process_nd=True):
+def create_ftm_entities(data_frame, process_nd=True):
     schema = model.get("Company")
     entities = []
 
@@ -22,7 +22,7 @@ def create_ftm_entities(data_frame, id_prefix="", process_nd=True):
         for index, row in data_frame.iterrows():
             entity = model.make_entity(schema)
 
-            entity.id = f"entity-company-{id_prefix}{index}"
+            entity.id = f"entity-company-{row.get('siren', index)}"
             name = ""
 
             # Combine first names and last name
@@ -50,6 +50,7 @@ def create_ftm_entities(data_frame, id_prefix="", process_nd=True):
                 ]
                 name += " ".join([cname for cname in company_names if cname.strip()])
 
+            name = name.strip()
             entity.add("name", name)
             entity.add("country", "France")
             entity.add("jurisdiction", "France")
@@ -160,7 +161,7 @@ output_file_path = os.path.join(
 )
 
 # Process the CSV file in chunks
-chunk_size = 1000000  # 1 million, around 3.5G of RAM required
+chunk_size = 1000000  # 1M, around 6G of RAM required
 
 chunk_index = 0  # Track the chunk index for logging
 
@@ -218,7 +219,7 @@ with open(output_file_path, "w") as f:
 
         # Create FTM entities
         print(f"Creating FTM entities for chunk {chunk_index}...")
-        ftm_entities = create_ftm_entities(chunk, id_prefix="nd", process_nd=True)
+        ftm_entities = create_ftm_entities(chunk)
         print(f"Created {len(ftm_entities)} entities for chunk {chunk_index}.")
 
         # Write each entity to the JSON file, one per line

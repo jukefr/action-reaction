@@ -123,7 +123,7 @@ nomenclature_activites_naf2_data_frame = util.parse_xls(
 )
 
 # Process SIRENE data in chunks
-chunk_size = 1000000
+chunk_size = 1000000 # 1M, around 3G of RAM required
 input_file_path = os.path.join(
     config.DATASETS_DIRECTORY, config.SIRENE_UNITE_LEGALE_FILE_NAME
 )

@@ -70,7 +70,7 @@ SIRENE_UNITE_LEGALE_FILE_NAME = "sirene_unite_legale.csv"
 SIRENE_UNITE_LEGALE_DTYPES = {
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#1
     # Non-historisé. Numérique de longueur 9.
-    "siren": int,
+    "siren": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#26
     # O : Unité diffusible
@@ -144,7 +144,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#17
     # Non-historisé. Longueur 2, numérique.
-    "nombrePeriodesUniteLegale": int,
+    "nombrePeriodesUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#6
     # Non-historisé. Liste de codes, de longueur 3
@@ -204,7 +204,7 @@ SIRENE_UNITE_LEGALE_DTYPES = {
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#15
     # Historisé. Texte de longueur 5 (numérique), ou null
-    "nicSiegeUniteLegale": int,
+    "nicSiegeUniteLegale": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#13
     # Historisé. Liste de codes, de longueur 1, ou null.
@@ -229,3 +229,405 @@ SIRENE_UNITE_LEGALE_DTYPES = {
 SIRENE_UNITE_LEGALE_PROCESSED_FILE_NAME = "sirene_unite_legale_processed.csv"
 SIRENE_UNITE_LEGALE_FTM_FILE_NAME = "sirene_unite_legale.ftm.json"
 SIRENE_UNITE_LEGALE_FTM_NO_DIFFUSE_FILE_NAME = "sirene_unite_legale_no_diffuse.ftm.json"
+
+
+# ==============================================================================
+# SIRENE ETABLISSEMENT DOWNLOAD
+# ==============================================================================
+SIRENE_ETABLISSEMENT_ZIP_FILE_NAME = "sirene_etablissement.zip"
+SIRENE_ETABLISSEMENT_ZIP_URL = (
+    "https://www.data.gouv.fr/fr/datasets/r/0651fb76-bcf3-4f6a-a38d-bc04fa708576"
+)
+SIRENE_ETABLISSEMENT_ZIP_EXTRACT_FILE_NAME = "StockUniteLegale_utf8.csv"
+SIRENE_ETABLISSEMENT_FILE_NAME = "sirene_etablissement.csv"
+SIRENE_ETABLISSEMENT_DTYPES = {
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#1
+    # Non-historisé. Numérique de longueur 9.
+    "siren": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#67
+    # Non-historisé. Texte de longueur 5.
+    "nic": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#32
+    # Non-historisé. Texte numérique de longueur 14.
+    "siret": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#72
+    # Non-historisé. Liste de codes de longueur 1 :
+    # O : Établissement diffusible
+    # P : Établissement en diffusion partielle
+    "statutDiffusionEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#47
+    # Non-historisé. Date, longueur 10, format AAAA-MM-JJ, ou null.
+    "dateCreationEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#73
+    # Non-historisé. Liste de codes, de longueur 2
+    # Format :
+    # NN : Etablissement non-employeur ou présumé non-employeur (faute de déclaration reçue) - Voir exemple ci-dessous
+    # 00 : 0 salarié (n'ayant pas d'effectif au 31/12 mais ayant employé des salariés au cours de l'année de référence)
+    # 01 : 1 ou 2 salariés
+    # 02 : 3 à 5 salariés
+    # 03 : 6 à 9 salariés
+    # 11 : 10 à 19 salariés
+    # 12 : 20 à 49 salariés
+    # 21 : 50 à 99 salariés
+    # 22 : 100 à 199 salariés
+    # 31 : 200 à 249 salariés
+    # 32 : 250 à 499 salariés
+    # 41 : 500 à 999 salariés
+    # 42 : 1 000 à 1 999 salariés
+    # 51 : 2 000 à 4 999 salariés
+    # 52 : 5 000 à 9 999 salariés
+    # 53 : 10 000 salariés et plus
+    # null : donnée manquante ou "sans objet"
+    "trancheEffectifsEtablissement": "string",
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#24
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#35
+    # Non-historisé. Date, de longueur 4, format AAAA, ou null.
+    "anneeEffectifsEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#34
+    # Non-historisé. Liste de codes, de longueur 6, 4 chiffres et 1 lettre (sans point) correspondant au code APET, suivis d'une lettre spécifique à la NAFA
+    "activitePrincipaleRegistreMetiersEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#48
+    # Non-historisé. Date, longueur 19, format AAAA-MM-JJTHH:MM:SS, ou null.
+    "dateDernierTraitementEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#53
+    # Non-historisé. Texte de longueur 5, format true ou false.
+    "etablissementSiege": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#68
+    # Non-historisé. Numérique de longueur 2.
+    "nombrePeriodesEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#45
+    # Non-historisé. Texte de longueur 38, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "complementAdresseEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#70
+    # Non-historisé. Texte de longueur 4, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "numeroVoieEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#55
+    # Non-historisé. Longueur 4. Texte, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "indiceRepetitionEtablissement": "string",
+    # =====================================================================
+    "dernierNumeroVoieEtablissement": "string",
+    # =====================================================================
+    "indiceRepetitionDernierNumeroVoieEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#74
+    # Non-historisé. Liste de codes, de longueur 4, ou null, ou [ND] si l'unité est en diffusion partielle.
+    # Liste des types de voie normalisés :
+    # AIRE : Aire
+    # ALL : Allée
+    # AV : Avenue
+    # BASE : Base
+    # BD : Boulevard
+    # CAMI : Cami
+    # CAR : Carrefour
+    # CHE : Chemin
+    # CHEM : Cheminement
+    # CHS : Chaussée
+    # CITE : Cité
+    # CLOS : Clos
+    # COIN : Coin
+    # COR : Corniche
+    # COTE : Cote
+    # COUR : Cour
+    # CRS : Cours
+    # DOM : Domaine
+    # DSC : Descente
+    # ECA : Ecart
+    # ESP : Esplanade
+    # FG : Faubourg
+    # GARE : Gare
+    # GR : Grande Rue
+    # HAM : Hameau
+    # HLE : Halle
+    # ILOT : Ilôt
+    # IMP : Impasse
+    # LD : Lieu dit
+    # LOT : Lotissement
+    # MAR : Marché
+    # MTE : Montée
+    # PARC : Parc
+    # PAS : Passage
+    # PL : Place
+    # PLAN : Plan
+    # PLN : Plaine
+    # PLT : Plateau
+    # PONT : Pont
+    # PORT : Port
+    # PRO : Promenade
+    # PRV : Parvis
+    # QUA : Quartier
+    # QUAI : Quai
+    # RES : Résidence
+    # RLE : Ruelle
+    # ROC : Rocade
+    # RPT : Rond Point
+    # RTE : Route
+    # RUE : Rue
+    # SEN : Sente - Sentier
+    # SQ : Square
+    # TOUR : Tour
+    # TPL : Terre-plein
+    # TRA : Traverse
+    # VLA : Villa
+    # VLGE : Village
+    # VOIE : Voie
+    # ZA : Zone artisanale
+    # ZAC : Zone d'aménagement concerté
+    # ZAD : Zone d'aménagement différé
+    # ZI : Zone industrielle
+    # ZONE : Zone
+    "typeVoieEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#65
+    # Non-historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "libelleVoieEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#43
+    # Non-historisé. Texte de longueur 5, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "codePostalEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#59
+    # Non-historisé. Texte de longueur 100, ou null.
+    "libelleCommuneEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#61
+    # Non-historisé. Texte de longueur 100, ou null.
+    "libelleCommuneEtrangerEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#50
+    # Non-historisé. Texte de longueur 26, ou null, ou [ND] si l'unité est en diffusion partielle.
+    # Exemples :
+    # BP : Boîte postale
+    # TSA : Tri par service à l'arrivée
+    # LP : Local postal
+    # RP : Référence postale
+    # SP : Secteur postal
+    # CP : Case postale
+    # CE : Case entreprise
+    # CS : Course spéciale
+    # POSTE RESTANTE
+    # CIDEX : Courrier individuel à distribution exceptionnelle
+    # CASE, NIVEAU : Mots utilisés pour la distribution interne du courrier à LA DEFENSE
+    # CASIER : Utilisé pour le centre commercial des Quatre Temps
+    # SILIC, SENIA, MAREE, FLEURS� : Utilisés sur le site de Rungis
+    "distributionSpecialeEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#39
+    # Non-historisé. Liste de codes de longueur 5, ou null.
+    "codeCommuneEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#37
+    # Non-historisé. Texte de longueur 9, même si les codes cedex sont sur 5 positions numériques, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "codeCedexEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#57
+    # Non-historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "libelleCedexEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#41
+    # Non-historisé. Liste de codes, longueur 5, ou null.
+    "codePaysEtrangerEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#63
+    # Non-historisé. Texte de longueur 100, ou null.
+    "libellePaysEtrangerEtablissement": "string",
+    # =====================================================================
+    "identifiantAdresseEtablissement": "string",
+    # =====================================================================
+    "coordonneeLambertAbscisseEtablissement": "string",
+    # =====================================================================
+    "coordonneeLambertOrdonneeEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#46
+    # Non-historisé. Texte de longueur 38, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "complementAdresse2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#71
+    # Non-historisé. Texte de longueur 4, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "numeroVoie2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#56
+    # Non-historisé. Longueur 4. Texte, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "indiceRepetition2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#75
+    # Non-historisé. Liste de codes, de longueur 4, ou null, ou [ND] si l'unité est en diffusion partielle.
+    # Liste des types de voie normalisés :
+    # AIRE : Aire
+    # ALL : Allée
+    # AV : Avenue
+    # BASE : Base
+    # BD : Boulevard
+    # CAMI : Cami
+    # CAR : Carrefour
+    # CHE : Chemin
+    # CHEM : Cheminement
+    # CHS : Chaussée
+    # CITE : Cité
+    # CLOS : Clos
+    # COIN : Coin
+    # COR : Corniche
+    # COTE : Cote
+    # COUR : Cour
+    # CRS : Cours
+    # DOM : Domaine
+    # DSC : Descente
+    # ECA : Ecart
+    # ESP : Esplanade
+    # FG : Faubourg
+    # GARE : Gare
+    # GR : Grande Rue
+    # HAM : Hameau
+    # HLE : Halle
+    # ILOT : Ilôt
+    # IMP : Impasse
+    # LD : Lieu dit
+    # LOT : Lotissement
+    # MAR : Marché
+    # MTE : Montée
+    # PARC : Parc
+    # PAS : Passage
+    # PL : Place
+    # PLAN : Plan
+    # PLN : Plaine
+    # PLT : Plateau
+    # PONT : Pont
+    # PORT : Port
+    # PRO : Promenade
+    # PRV : Parvis
+    # QUA : Quartier
+    # QUAI : Quai
+    # RES : Résidence
+    # RLE : Ruelle
+    # ROC : Rocade
+    # RPT : Rond Point
+    # RTE : Route
+    # RUE : Rue
+    # SEN : Sente - Sentier
+    # SQ : Square
+    # TOUR : Tour
+    # TPL : Terre-plein
+    # TRA : Traverse
+    # VLA : Villa
+    # VLGE : Village
+    # VOIE : Voie
+    # ZA : Zone artisanale
+    # ZAC : Zone d'aménagement concerté
+    # ZAD : Zone d'aménagement différé
+    # ZI : Zone industrielle
+    # ZONE : Zone
+    "typeVoie2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#66
+    # Non-historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "libelleVoie2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#44
+    # Non-historisé. Texte de longueur 5, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "codePostal2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#60
+    # Non-historisé. Texte de longueur 100, ou null.
+    "libelleCommune2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#62
+    # Non-historisé. Texte de longueur 100, ou null.
+    "libelleCommuneEtranger2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#51
+    # Non-historisé. Texte de longueur 26, ou null, ou [ND] si l'unité est en diffusion partielle.
+    # Exemples :
+    # BP : Boîte postale
+    # TSA : Tri par service à l'arrivée
+    # LP : Local postal
+    # RP : Référence postale
+    # SP : Secteur postal
+    # CP : Case postale
+    # CE : Case entreprise
+    # CS : Course spéciale
+    # POSTE RESTANTE
+    # CIDEX : Courrier individuel à distribution exceptionnelle
+    # CASE, NIVEAU : Mots utilisés pour la distribution interne du courrier à LA DEFENSE
+    # CASIER : Utilisé pour le centre commercial des Quatre Temps
+    # SILIC, SENIA, MAREE, FLEURS� : Utilisés sur le site de Rungis
+    "distributionSpeciale2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#40
+    # Non-historisé. Liste de codes de longueur 5, ou null.
+    "codeCommune2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#38
+    # Non-historisé. Texte de longueur 9, même si les codes cedex sont sur 5 positions numériques, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "codeCedex2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#58
+    # Non-historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "libelleCedex2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#42
+    # Non-historisé. Liste de codes, longueur 5, ou null.
+    "codePaysEtranger2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#64
+    # Non-historisé. Texte de longueur 100, ou null.
+    "libellePaysEtranger2Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#29
+    # Date, de longueur 10, format AAAA-MM-JJ, ou null.
+    "dateDebut": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#54
+    # Historisé. Liste de codes, de longueur 1, format :
+    # A : Actif
+    # F : Fermé
+    "etatAdministratifEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#52
+    # Historisé. Texte de longueur 50 pour chaque enseigne, ou null, ou [ND] si l'unité est en diffusion partielle.
+    "enseigne1Etablissement": "string",
+    "enseigne2Etablissement": "string",
+    "enseigne3Etablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#49
+    # Historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle. 
+    "denominationUsuelleEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#33
+    # Historisé. Liste de codes
+    # La variable nomenclatureActivitePrincipaleEtablissement indique à quelle nomenclature d'activité appartient le code.
+    "activitePrincipaleEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#69
+    # Historisé. Liste de codes, longueur 8, ou null.
+    # NAFRev2
+    # NAFRev1
+    # NAF1993
+    # NAP
+    "nomenclatureActivitePrincipaleEtablissement": "string",
+    # =====================================================================
+    # https://sirene.fr/static-resources/htm/v_sommaire.htm#36
+    # Historisé. Liste de codes, de longueur 1
+    # Format :
+    # O : établissement employeur
+    # N : établissement non employeur
+    # null : donnée manquante ou "sans objet"
+    "caractereEmployeurEtablissement": "string",
+}
+
+SIRENE_ETABLISSEMENT_PROCESSED_FILE_NAME = "sirene_etablissement_processed.csv"
+SIRENE_ETABLISSEMENT_FTM_FILE_NAME = "sirene_etablissement.ftm.json"
+SIRENE_ETABLISSEMENT_FTM_NO_DIFFUSE_FILE_NAME = (
+    "sirene_etablissement_no_diffuse.ftm.json"
+)
