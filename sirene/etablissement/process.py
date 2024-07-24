@@ -4,7 +4,7 @@ from common import config
 from common import util
 
 employee_mapping = {
-    "NN": "Unité non-employeuse ou présumée non-employeuse (faute de déclaration reçue)",
+    "NN": "Etablissement non-employeur ou présumée non-employeur (faute de déclaration reçue)",
     "00": "0 salarié (n'ayant pas d'effectif au 31/12 mais ayant employé des salariés au cours de l'année de référence)",
     "01": "1 ou 2 salariés",
     "02": "3 à 5 salariés",
@@ -29,9 +29,7 @@ def map_employee_code(value):
 
 
 # Helper function to merge data frames
-def merge_data_frames(
-    sirene_chunk, nap_df, naf1993_df, naf1_df, naf2_df
-):
+def merge_data_frames(sirene_chunk, nap_df, naf1993_df, naf1_df, naf2_df, nafa_df):
     # Merging ACTIVITES NOMENCLATURES NAP
     nap_mapping = dict(zip(nap_df["NAP600"], nap_df["LIB_NAP600"]))
     nap_filter = sirene_chunk["nomenclatureActivitePrincipaleEtablissement"] == "NAP"
@@ -52,7 +50,9 @@ def merge_data_frames(
 
     # Merging ACTIVITES NOMENCLATURES NAF1
     naf1_mapping = dict(zip(naf1_df["Code"], naf1_df["Libellé"]))
-    naf1_filter = sirene_chunk["nomenclatureActivitePrincipaleEtablissement"] == "NAFRev1"
+    naf1_filter = (
+        sirene_chunk["nomenclatureActivitePrincipaleEtablissement"] == "NAFRev1"
+    )
     sirene_chunk.loc[naf1_filter, "activitePrincipaleEtablissement"] = sirene_chunk.loc[
         naf1_filter, "activitePrincipaleEtablissement"
     ].map(naf1_mapping)
@@ -61,14 +61,22 @@ def merge_data_frames(
     naf2_mapping = dict(
         zip(naf2_df["Code"], naf2_df[" Intitulés de la  NAF rév. 2, version finale "])
     )
-    naf2_filter = sirene_chunk["nomenclatureActivitePrincipaleEtablissement"] == "NAFRev2"
+    naf2_filter = (
+        sirene_chunk["nomenclatureActivitePrincipaleEtablissement"] == "NAFRev2"
+    )
     sirene_chunk.loc[naf2_filter, "activitePrincipaleEtablissement"] = sirene_chunk.loc[
         naf2_filter, "activitePrincipaleEtablissement"
     ].map(naf2_mapping)
 
+    # Merging ACTIVITES NOMENCLATURES NAFA
+    # Replace '.' and '-' in the 'Nafa2' column
+    nafa_df["Nafa2"] = nafa_df["Nafa2"].str.replace(".", "").str.replace("-", "")
+    nafa_mapping = nafa_df.set_index("Nafa2")["description"].to_dict()
+    sirene_chunk["activitePrincipaleRegistreMetiersEtablissement"] = sirene_chunk["activitePrincipaleRegistreMetiersEtablissement"].map(nafa_mapping)
+
     # Process trancheEffectifsUniteLegale
-    sirene_chunk["trancheEffectifsUniteLegale"] = sirene_chunk[
-        "trancheEffectifsUniteLegale"
+    sirene_chunk["trancheEffectifsEtablissement"] = sirene_chunk[
+        "trancheEffectifsEtablissement"
     ].map(map_employee_code)
 
     return sirene_chunk
@@ -112,8 +120,15 @@ nomenclature_activites_naf2_data_frame = util.parse_xls(
     dtype=config.NOMENCLATURE_ACTIVITES_NAF2_DTYPES,
 )
 
+nomenclature_activites_nafa_data_frame = util.parse_csv(
+    os.path.join(
+        config.DATASETS_DIRECTORY, config.NOMENCLATURE_ACTIVITES_NAFA_FILE_NAME
+    ),
+    dtype=config.NOMENCLATURE_ACTIVITES_NAFA_DTYPES,
+)
+
 # Process SIRENE data in chunks
-chunk_size = 1000000 # 1M, around 3G of RAM required
+chunk_size = config.CHUNK_SIZE
 input_file_path = os.path.join(
     config.DATASETS_DIRECTORY, config.SIRENE_ETABLISSEMENT_FILE_NAME
 )
@@ -132,6 +147,7 @@ with pd.read_csv(
             nomenclature_activites_naf1993_data_frame,
             nomenclature_activites_naf1_data_frame,
             nomenclature_activites_naf2_data_frame,
+            nomenclature_activites_nafa_data_frame,
         )
 
         # Write the processed chunk to a CSV file

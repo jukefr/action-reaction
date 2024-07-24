@@ -16,7 +16,7 @@ pip install -r requirements.txt
 
 **chunk_size**
 
-to be able to run this on any device there is an adjustable `chunk_size` in the code.
+to be able to run this on any device there is an adjustable `chunk_size` in the config file.
 
 if you are running out of memory while running this feel free to adjust it.
 

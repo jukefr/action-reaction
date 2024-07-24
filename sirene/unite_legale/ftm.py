@@ -161,7 +161,7 @@ output_file_path = os.path.join(
 )
 
 # Process the CSV file in chunks
-chunk_size = 1000000  # 1M, around 6G of RAM required
+chunk_size = config.CHUNK_SIZE
 
 chunk_index = 0  # Track the chunk index for logging
 

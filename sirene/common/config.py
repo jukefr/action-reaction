@@ -2,6 +2,7 @@
 # CONSTANTS
 # ==============================================================================
 DATASETS_DIRECTORY = "./datasets"
+CHUNK_SIZE = 1000000 # 1M, around 2-3G of RAM required
 
 # ==============================================================================
 # CATEGORIES JURIDIQUES DOWNLOAD
@@ -56,6 +57,18 @@ NOMENCLATURE_ACTIVITES_NAF2_DTYPES = {
     " Intitulés de la  NAF rév. 2, version finale ": "string",
     "Intitulés NAF rév. 2, \nen 65 caractères": "string",
     "Intitulés NAF rév. 2, \nen 40 caractères": "string",
+}
+
+# NAFA
+NOMENCLATURE_ACTIVITES_NAFA_FILE_NAME = "nomenclature_activites_nafa.csv"
+NOMENCLATURE_ACTIVITES_NAFA_URL = (
+    "https://www.data.gouv.fr/fr/datasets/r/2d40c001-a102-4abb-99b3-21f0357ad0fa"
+)
+NOMENCLATURE_ACTIVITES_NAFA_DTYPES = {
+    "Nafa2": "string",
+    "description": "string",
+    "Nafa1": "string",
+    "Libellé nafa1": "string",
 }
 
 # ==============================================================================
@@ -601,7 +614,7 @@ SIRENE_ETABLISSEMENT_DTYPES = {
     "enseigne3Etablissement": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#49
-    # Historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle. 
+    # Historisé. Texte de longueur 100, ou null, ou [ND] si l'unité est en diffusion partielle.
     "denominationUsuelleEtablissement": "string",
     # =====================================================================
     # https://sirene.fr/static-resources/htm/v_sommaire.htm#33

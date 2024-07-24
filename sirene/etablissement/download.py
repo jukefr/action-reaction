@@ -35,6 +35,12 @@ util.download_file(
     config.NOMENCLATURE_ACTIVITES_NAF2_FILE_NAME,
 )
 
+util.download_file(
+    config.NOMENCLATURE_ACTIVITES_NAFA_URL,
+    config.DATASETS_DIRECTORY,
+    config.NOMENCLATURE_ACTIVITES_NAFA_FILE_NAME,
+)
+
 # ==============================================================================
 # SIRENE UNITE LEGALE DOWNLOAD
 # ==============================================================================
