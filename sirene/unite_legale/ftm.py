@@ -62,13 +62,11 @@ output_file_path = os.path.join(
 )
 
 # Process the CSV file in chunks
-chunk_size = 1000000  # 100k
+chunk_size = 1000000  # 1 million
+
+chunk_index = 0  # Track the chunk index for logging
 
 with open(output_file_path, "w") as f:
-    f.write("[")  # Start the JSON array
-    first_entity = True  # Flag to indicate the first entity
-
-    chunk_index = 0  # Track the chunk index for logging
     for chunk in pd.read_csv(
         input_file_path, chunksize=chunk_size, dtype=config.SIRENE_UNITE_LEGALE_DTYPES
     ):
@@ -84,14 +82,12 @@ with open(output_file_path, "w") as f:
         ftm_entities = create_ftm_entities(chunk)
         print(f"Created {len(ftm_entities)} entities for chunk {chunk_index}.")
 
-        # Write each entity dictionary directly to file
+        # Write each entity to the JSON file, one per line
         for entity in ftm_entities:
-            if not first_entity:
-                f.write(",")
             json.dump(entity.to_dict(), f)
-            first_entity = False
+            f.write("\n")  # Write each entity on a new line
 
-    f.write("]")  # End the JSON array
+    print(f"Chunk {chunk_index} written to {output_file_path}.")
 
-print(f"Done creating {output_file_path}.")
+print(f"Done processing all chunks. {chunk_index} chunks processed.")
 
