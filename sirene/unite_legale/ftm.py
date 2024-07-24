@@ -63,29 +63,29 @@ def create_ftm_entities(data_frame, process_nd=True):
             # DESCRIPTION
             description = ""
             if row.get("unitePurgeeUniteLegale", "") == "true":
-                description += "Unité Purgée\n"
+                description += "Unité Purgée. "
 
             if row.get("sigleUniteLegale", "") != "":
                 description += (
-                    f"Sigle de l'unité légale: {row.get('signeUniteLegale', '')}\n"
+                    f"Sigle de l'unité légale: {row.get('signeUniteLegale', '')}. "
                 )
 
             if row.get("sexeUniteLegale", "") != "":
                 description += (
-                    f"Sexe de la personne physique: {row.get('sexeUniteLegale', '')}\n"
+                    f"Sexe de la personne physique: {row.get('sexeUniteLegale', '')}. "
                 )
 
             if row.get("identifiantAssociationUniteLegale", "") != "":
-                description += f"Numéro au Répertoire National des Associations ou autre répertoire d'association: {row.get('identifiantAssociationUniteLegale', '')}\n"
+                description += f"Numéro au Répertoire National des Associations ou autre répertoire d'association: {row.get('identifiantAssociationUniteLegale', '')}. "
 
             if row.get("trancheEffectifsUniteLegale", "") != "":
-                description += f"Tranche d’effectif salarié de l’unité légale: {row.get('trancheEffectifsUniteLegale', '')}\n"
+                description += f"Tranche d’effectif salarié de l’unité légale: {row.get('trancheEffectifsUniteLegale', '')}. "
 
             if row.get("anneeEffectifsUniteLegale", "") != "":
-                description += f"Année de la tranche d’effectif salarié de l’unité légale: {row.get('anneeEffectifsUniteLegale', '')}\n"
+                description += f"Année de la tranche d’effectif salarié de l’unité légale: {row.get('anneeEffectifsUniteLegale', '')}. "
 
             if row.get("nombrePeriodesUniteLegale", "") != "":
-                description += f"Nombre de périodes dans la vie de l’unité légale: {row.get('nombrePeriodesUniteLegale', '')}\n"
+                description += f"Nombre de périodes dans la vie de l’unité légale: {row.get('nombrePeriodesUniteLegale', '')}. "
 
             if row.get("categorieEntreprise", "") != "":
                 value = row.get("categorieEntreprise", "")
@@ -96,15 +96,15 @@ def create_ftm_entities(data_frame, process_nd=True):
                 elif value == "GE":
                     value = "Grande Entreprise (GE)"
                 description += (
-                    f"Catégorie à laquelle appartient l’entreprise: {value}\n"
+                    f"Catégorie à laquelle appartient l’entreprise: {value}. "
                 )
 
             if row.get("anneeCategorieEntreprise", "") != "":
-                description += f"Année de validité de la catégorie d’entreprise: {row.get('anneeCategorieEntreprise', '')}\n"
+                description += f"Année de validité de la catégorie d’entreprise: {row.get('anneeCategorieEntreprise', '')}. "
 
             if row.get("dateDebut", "") != "":
                 description += (
-                    f"Date de début de la période: {row.get('dateDebut', '')}\n"
+                    f"Date de début de la période: {row.get('dateDebut', '')}. "
                 )
 
             if row.get("etatAdministratifUniteLegale", "") != "":
@@ -113,22 +113,22 @@ def create_ftm_entities(data_frame, process_nd=True):
                     value = "Entreprise Active (A)"
                 if value == "C":
                     value = "Entreprise Cessée (C)"
-                description += f"État de l'entreprise pendant la période: {value}\n"
+                description += f"État de l'entreprise pendant la période: {value}. "
                 entity.add("status", value)
 
             if row.get("nomenclatureActivitePrincipaleUniteLegale", "") != "":
-                description += f"Nomenclature de l’activité: {row.get('nomenclatureActivitePrincipaleUniteLegale', '')}\n"
+                description += f"Nomenclature de l’activité: {row.get('nomenclatureActivitePrincipaleUniteLegale', '')}. "
 
             if row.get("nicSiegeUniteLegale", "") != "":
-                description += f"Identifiant du siège pour la période: {row.get('nicSiegeUniteLegale', '')}\n"
-                description += f"Siret du siège: {row.get('siren', '')}{row.get('nicSiegeUniteLegale', '')}\n"
+                description += f"Identifiant du siège pour la période: {row.get('nicSiegeUniteLegale', '')}. "
+                description += f"Siret du siège: {row.get('siren', '')}{row.get('nicSiegeUniteLegale', '')}. "
             if row.get("economieSocialeSolidaireUniteLegale", "") != "":
                 value = row.get("economieSocialeSolidaireUniteLegale", "")
                 if value == "O":
                     value = "Oui (O)"
                 elif value == "N":
                     value = "Non (N)"
-                description += f"Appartenance de l’unité légale au champ de l’économie sociale et solidaire (ESS): {value}\n"
+                description += f"Appartenance de l’unité légale au champ de l’économie sociale et solidaire (ESS): {value}. "
 
             if row.get("societeMissionUniteLegale", "") != "":
                 value = row.get("societeMissionUniteLegale", "")
@@ -137,7 +137,7 @@ def create_ftm_entities(data_frame, process_nd=True):
                 elif value == "N":
                     value = "Non (N)"
 
-                description += f"Appartenance de l'unité au champ des sociétés à mission: {value}\n"
+                description += f"Appartenance de l'unité au champ des sociétés à mission: {value}. "
 
             if row.get("caractereemployeurunitelegale", "") != "":
                 value = row.get("caractereemployeurunitelegale", "")
@@ -145,7 +145,7 @@ def create_ftm_entities(data_frame, process_nd=True):
                     value = "Oui (O)"
                 elif value == "N":
                     value = "Non (N)"
-                description += f"Caractère employeur de l'entreprise: {value}\n"
+                description += f"Caractère employeur de l'entreprise: {value}. "
 
             entity.add("description", description)
             entities.append(entity)
