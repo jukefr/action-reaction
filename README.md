@@ -1,63 +1,53 @@
 # action-reaction
-open french data processing scripts to make it ingestible by Aleph
+
+Work-in-progress Python pipelines for downloading, preprocessing, and converting open French public datasets (starting with INSEE SIRENE) into FollowTheMoney entities for Aleph.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Aleph](https://img.shields.io/badge/Open%20Data-Aleph%20%2F%20FtM-2EA44F?style=flat-square)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](https://github.com/jukefr/action-reaction/blob/main/LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
 
-/!\ WIP /!\
+## Setup (SIRENE)
 
-## sirene
-we need to setup a virtual environment for the dependencies
+Requires Python 3 and `alephclient` (for uploading generated entities).
+
 ```bash
-mkdir venvs
-python -m venv venvs/sirene
-source ./venvs/sirene/activate
-
+git clone https://github.com/jukefr/action-reaction.git
+cd action-reaction
+python3 -m venv venvs/sirene
+source venvs/sirene/bin/activate
 cd sirene
 pip install -r requirements.txt
 ```
 
-**chunk_size**
+If memory usage is too high on your machine, lower `chunk_size` in the config under `sirene/common/`.
 
-to be able to run this on any device there is an adjustable `chunk_size` in the config file.
+## Usage
 
-if you are running out of memory while running this feel free to adjust it.
+### `unite_legale`
 
-### unite_legale
-first we need to download the datasets
 ```bash
 python -m unite_legale.download
-```
-
-then we preprocess the data
-```bash
 python -m unite_legale.process
-```
-
-finally we generate aleph followthemoney data
-```bash
 python -m unite_legale.ftm
 ```
-this will generate `sirene_unite_legale.ftm.json` and `sirene_unite_legale_no_diffuse.ftm.json`
 
-lastly we import them into aleph
-```bash
-alephclient --host="xxx" --api-key="xxx" write-entities --infile datasets/sirene_unite_legale.ftm.json --foreign-id sirene_unite_legale
-```
+This writes `sirene_unite_legale.ftm.json` and `sirene_unite_legale_no_diffuse.ftm.json`. Ingest them into Aleph with:
 
 ```bash
-alephclient --host="xxx" --api-key="xxx" write-entities --infile datasets/sirene_unite_legale_no_diffuse.ftm.json --foreign-id sirene_unite_legale_no_diffuse
+alephclient --host="<aleph-url>" --api-key="<api-key>" write-entities   --infile datasets/sirene_unite_legale.ftm.json --foreign-id sirene_unite_legale
+
+alephclient --host="<aleph-url>" --api-key="<api-key>" write-entities   --infile datasets/sirene_unite_legale_no_diffuse.ftm.json --foreign-id sirene_unite_legale_no_diffuse
 ```
 
-### etablissement
-first we need to download the datasets
+### `etablissement`
+
 ```bash
 python -m etablissement.download
+python -m etablissement.process
+python -m etablissement.ftm
 ```
 
-then we preprocess the data
-```bash
-python -m etablissement.process
-```
+## License
+
+GPL-3.0-or-later. See [LICENSE](./LICENSE).
