@@ -1,6 +1,10 @@
 # action-reaction
 open french data processing scripts to make it ingestible by Aleph
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Aleph](https://img.shields.io/badge/Open%20Data-Aleph%20%2F%20FtM-2EA44F?style=flat-square)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
+
 /!\ WIP /!\
 
 ## sirene
